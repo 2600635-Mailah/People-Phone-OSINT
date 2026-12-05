@@ -1,0 +1,16 @@
+﻿# Python virtual environments
+venv/
+maigret_env/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Generated reports (may contain sensitive test inputs)
+reports/
+
+# Editor and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
