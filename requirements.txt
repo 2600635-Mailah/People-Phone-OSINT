@@ -1,0 +1,4 @@
+﻿phonenumbers
+openpyxl
+dnspython
+python-whois
