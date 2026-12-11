@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Mailah Tariq's local workspace for phone metadata, public profiles and email checks.">
+  <title>People &amp; Phone Intelligence | Mailah Tariq</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to workspace</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-symbol" aria-hidden="true">MT</span>
+        <div>
+          <strong>Mailah Tariq</strong>
+          <span>Intelligence workspace</span>
+        </div>
+      </div>
+      <nav class="navigation" aria-label="Workspace views">
+        <button class="nav-button" type="button" data-view="investigate" aria-controls="investigate-view" aria-pressed="true">Investigate</button>
+        <button class="nav-button" type="button" data-view="reports" aria-controls="reports-view" aria-pressed="false">
+          Reports <span id="history-count" class="nav-count" aria-label="Saved reports">0</span>
+        </button>
+      </nav>
+      <span class="connection" id="connection" data-state="pending" role="status">
+        <span class="connection-dot" aria-hidden="true"></span>
+        <span id="connection-text">Checking server</span>
+      </span>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="investigate-view" aria-labelledby="investigate-heading">
+      <div class="page-intro">
+        <div class="intro-inner frame">
+          <h1 id="investigate-heading">People &amp; Phone Intelligence</h1>
+          <p>Check a phone number, research a public profile, or verify an email address.</p>
+        </div>
+      </div>
+      <div class="view-content frame">
+        <div class="modes" role="group" aria-label="Investigation type">
+          <button type="button" class="mode-button" data-kind="phone" aria-pressed="true" aria-labelledby="mode-phone" aria-describedby="mode-phone-hint">
+            <span class="mode-icon" aria-hidden="true"><span class="icon icon-phone"></span></span>
+            <span><strong id="mode-phone">Phone</strong><small id="mode-phone-hint">Number and carrier metadata</small></span>
+          </button>
+          <button type="button" class="mode-button" data-kind="people" aria-pressed="false" aria-labelledby="mode-people" aria-describedby="mode-people-hint">
+            <span class="mode-icon" aria-hidden="true"><span class="icon icon-person"></span></span>
+            <span><strong id="mode-people">People</strong><small id="mode-people-hint">Public names and profiles</small></span>
+          </button>
+          <button type="button" class="mode-button" data-kind="email" aria-pressed="false" aria-labelledby="mode-email" aria-describedby="mode-email-hint">
+            <span class="mode-icon" aria-hidden="true"><span class="icon icon-email"></span></span>
+            <span><strong id="mode-email">Email</strong><small id="mode-email-hint">Address and domain checks</small></span>
+          </button>
+        </div>
+        <div class="investigate-grid">
+          <section class="panel query-panel" aria-labelledby="query-heading">
+            <div class="panel-header"><h2 id="query-heading">Phone investigation</h2></div>
+            <form id="query-form">
+              <label id="query-label" for="query-value">Phone number</label>
+              <input id="query-value" type="text" inputmode="tel" maxlength="32" required placeholder="e.g. +92 3XX XXXXXXX" spellcheck="false" autocomplete="off" aria-describedby="query-hint">
+              <p id="query-hint" class="field-hint">Use a Pakistani local number or include the international country code.</p>
+              <div id="context-field" class="context-field" hidden>
+                <label for="query-context">Organization or affiliation <span class="optional">optional</span></label>
+                <input id="query-context" type="text" maxlength="100" placeholder="University, employer, or organization" autocomplete="off" disabled>
+              </div>
+              <div class="form-actions">
+                <button id="run-button" type="submit" class="primary-button" disabled>Run investigation</button>
+                <button id="cancel-button" type="button" class="secondary-button" hidden>Stop waiting</button>
+              </div>
+              <p class="field-hint">Online checks may receive the search input.</p>
+              <p class="error-message" id="query-error" role="alert" hidden></p>
+            </form>
+          </section>
+
+          <section class="panel results-panel" aria-labelledby="results-heading">
+            <div class="panel-header section-heading results-heading">
+              <div>
+                <h2 id="results-heading">Results</h2>
+                <p id="result-caption">Completed checks appear here.</p>
+              </div>
+              <button class="secondary-button" id="export-button" type="button" hidden>Export Excel</button>
+            </div>
+            <p class="error-message" id="export-error" role="alert" hidden></p>
+            <div class="result-empty" id="result-empty">
+              <div class="empty-icon" aria-hidden="true"><span class="icon icon-report"></span></div>
+              <div>
+                <strong>No results yet</strong>
+                <p>Run an investigation to view the results.</p>
+              </div>
+            </div>
+            <div id="result-body" class="result-body" hidden>
+              <div id="run-overview" class="run-overview" aria-live="polite">
+                <span id="progress-label">Ready</span>
+                <span id="result-target" class="result-target"></span>
+              </div>
+              <progress id="result-progress" class="result-progress" max="1" value="0" aria-label="Investigation progress" hidden></progress>
+              <div id="result-list" class="result-list"></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="reports-view" aria-labelledby="reports-heading" hidden>
+      <div class="page-intro">
+        <div class="intro-inner frame">
+          <h1 id="reports-heading">Saved reports</h1>
+          <p>Reopen saved investigations or export them to Excel from this browser.</p>
+        </div>
+      </div>
+      <div class="view-content frame">
+        <section class="panel reports-panel" aria-label="Saved investigations">
+          <div class="panel-header section-heading">
+            <div>
+              <h2>Investigation history</h2>
+              <p id="reports-caption">Reports with successful results appear here.</p>
+            </div>
+            <button id="clear-reports" class="secondary-button" type="button" disabled>Clear reports</button>
+          </div>
+          <p class="error-message" id="archive-error" role="alert" hidden></p>
+          <div id="reports-list" class="reports-list"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
