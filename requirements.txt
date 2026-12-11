@@ -1,5 +1,0 @@
-requests
-phonenumbers
-python-dotenv
-ddgs
-ignorant
